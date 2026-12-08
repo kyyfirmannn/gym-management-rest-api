@@ -1,58 +1,111 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Gym-Management REST API
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+REST API untuk mengelola sistem manajemen gym menggunakan Laravel. API ini menyediakan fitur pengelolaan data pelatih, anggota gym, paket keanggotaan, keanggotaan, dan pembayaran.
 
-## About Laravel
+## Teknologi
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- PHP
+- Laravel
+- MySQL
+- Eloquent ORM
+- Postman
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Fitur
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- CRUD Trainers
+- CRUD Members
+- CRUD Membership Plans
+- CRUD Memberships
+- CRUD Payments
+- Relasi One-to-Many dan Many-to-One antar tabel
+- Validasi input
+- RESTful API menggunakan API Resource
+- Eager Loading
+- Pagination
 
-## Learning Laravel
+## Database
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+Project ini menggunakan lima tabel utama:
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+| **Tabel**          | **Keterangan**                                            |
+| ------------------ | --------------------------------------------------------- |
+| `trainers`         | Menyimpan data pelatih gym                                |
+| `members`          | Menyimpan data anggota gym dan trainer yang membimbing    |
+| `membership_plans` | Menyimpan informasi paket keanggotaan gym                 |
+| `memberships`      | Menyimpan data keanggotaan anggota dan paket yang dipilih |
+| `payments`         | Menyimpan data pembayaran keanggotaan                     |
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+Relasi database menggunakan Eloquent ORM dengan hubungan One-to-Many dan Many-to-One:
 
-## Agentic Development
+- Satu trainer dapat memiliki banyak member.
+- Satu member dapat memiliki banyak membership.
+- Satu membership plan dapat digunakan oleh banyak membership.
+- Satu membership dapat memiliki banyak payment.
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+## API Endpoints
 
-```bash
-composer require laravel/boost --dev
+Base URL: `http://127.0.0.1:8000/api`
 
-php artisan boost:install
-```
+### Trainers
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+| **Method** | **Endpoint**     | **Fungsi**                 |
+| ---------- | ---------------- | -------------------------- |
+| GET        | `/trainers`      | Menampilkan daftar trainer |
+| POST       | `/trainers`      | Menambahkan trainer        |
+| GET        | `/trainers/{id}` | Detail trainer             |
+| PUT/PATCH  | `/trainers/{id}` | Mengubah data trainer      |
+| DELETE     | `/trainers/{id}` | Menghapus trainer          |
 
-## Contributing
+### Members
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+| **Method** | **Endpoint**    | **Fungsi**                |
+| ---------- | --------------- | ------------------------- |
+| GET        | `/members`      | Menampilkan daftar member |
+| POST       | `/members`      | Menambahkan member        |
+| GET        | `/members/{id}` | Detail member             |
+| PUT/PATCH  | `/members/{id}` | Mengubah data member      |
+| DELETE     | `/members/{id}` | Menghapus member          |
 
-## Code of Conduct
+### Membership Plans
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+| **Method** | **Endpoint**             | **Fungsi**               |
+| ---------- | ------------------------ | ------------------------ |
+| GET        | `/membership-plans`      | Menampilkan daftar paket |
+| POST       | `/membership-plans`      | Menambahkan paket        |
+| GET        | `/membership-plans/{id}` | Detail paket             |
+| PUT/PATCH  | `/membership-plans/{id}` | Mengubah paket           |
+| DELETE     | `/membership-plans/{id}` | Menghapus paket          |
 
-## Security Vulnerabilities
+### Memberships
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+| **Method** | **Endpoint**        | **Fungsi**                    |
+| ---------- | ------------------- | ----------------------------- |
+| GET        | `/memberships`      | Menampilkan daftar membership |
+| POST       | `/memberships`      | Menambahkan membership        |
+| GET        | `/memberships/{id}` | Detail membership             |
+| PUT/PATCH  | `/memberships/{id}` | Mengubah membership           |
+| DELETE     | `/memberships/{id}` | Menghapus membership          |
 
-## License
+### Payments
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+| **Method** | **Endpoint**     | **Fungsi**                    |
+| ---------- | ---------------- | ----------------------------- |
+| GET        | `/payments`      | Menampilkan daftar pembayaran |
+| POST       | `/payments`      | Menambahkan pembayaran        |
+| GET        | `/payments/{id}` | Detail pembayaran             |
+| PUT/PATCH  | `/payments/{id}` | Mengubah pembayaran           |
+| DELETE     | `/payments/{id}` | Menghapus pembayaran          |
+
+## Pengujian API
+
+Pengujian API dilakukan menggunakan Postman dengan beberapa skenario:
+
+- GET, POST, PUT, dan DELETE pada setiap resource.
+- Pengujian validasi input.
+- Pengujian relasi antar tabel.
+- Pengujian pagination.
+- Pengujian pengambilan data menggunakan Eager Loading.
+
+## Repository
+
+GitHub: https://github.com/kyyfirmannn/gym-management-rest-api
